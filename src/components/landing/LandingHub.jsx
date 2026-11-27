@@ -1,4 +1,4 @@
-// src/components/landing/LandingHub.jsx - Главный лендинг и хаб запуска всех 7 настольных игр
+// src/components/landing/LandingHub.jsx - Главный лендинг и хаб запуска всех 7 игр
 import React, { useState, useMemo } from 'react';
 import {
   Sparkles,
@@ -25,12 +25,13 @@ import {
   SCENARIO_MATCHES,
   FAQ_ITEMS
 } from '../../data/gamesCatalog';
+import HighlightText from '../common/HighlightText';
 import GameDetailsModal from './GameDetailsModal';
 import QuickJoinModal from './QuickJoinModal';
 
 const FILTER_TABS = [
   { id: 'all', label: 'Все игры', count: 7 },
-  { id: 'online', label: 'Онлайн со смартфонов', count: 6 },
+  { id: 'online', label: 'Со смартфонов', count: 6 },
   { id: 'local', label: 'На 1 телефоне', count: 3 },
   { id: 'detective', label: 'Детектив и блеф', count: 4 },
   { id: 'words', label: 'Слова и юмор', count: 3 }
@@ -41,19 +42,19 @@ const HOW_IT_WORKS_STEPS = [
     step: '01',
     icon: Compass,
     title: 'Выбираете игру',
-    desc: 'Смотрите описание прямо на этой странице и жмёте «Играть».'
+    desc: 'Прикидываете *вайб вечера* по карточкам и жмёте *«Играть»*.'
   },
   {
     step: '02',
     icon: QrCode,
-    title: 'Создаёте комнату',
-    desc: 'Хост открывает стол и показывает друзьям QR или 4-значный PIN.'
+    title: 'Делитесь кодом',
+    desc: 'Хост открывает стол и показывает друзьям *QR* или *4-значный PIN*.'
   },
   {
     step: '03',
     icon: Zap,
-    title: 'Играете со своих экранов',
-    desc: 'Роли, карты и голосование сразу приходят на телефоны, без аккаунтов.'
+    title: 'Начинается замес',
+    desc: 'Роли, ловушки и голосование *сразу на экранах*, без аккаунтов и лишних кликов.'
   }
 ];
 
@@ -79,7 +80,7 @@ export default function LandingHub({ onSelectGame, onPreloadGame }) {
 
   return (
     <div className="min-h-[100dvh] bg-[#060913] text-slate-100 relative overflow-x-clip selection:bg-amber-500 selection:text-black">
-      {/* Фоновые декоративные свечения и сетка (GPU-friendly) */}
+      {/* Фоновые декоративные свечения и сетка */}
       <div className="pointer-events-none fixed inset-0 overflow-hidden z-0" aria-hidden="true">
         <div className="absolute -top-40 left-1/2 -translate-x-1/2 w-[780px] h-[440px] rounded-full bg-amber-500/10 blur-[120px]" />
         <div className="absolute top-[36%] -left-40 w-[500px] h-[500px] rounded-full bg-purple-600/10 blur-[130px]" />
@@ -108,9 +109,9 @@ export default function LandingHub({ onSelectGame, onPreloadGame }) {
 
           <nav className="hidden md:flex items-center gap-6 text-sm font-semibold text-slate-300">
             <a href="#games" className="hover:text-amber-400 transition-colors">Каталог игр</a>
-            <a href="#guides" className="hover:text-amber-400 transition-colors">Обзор и правила</a>
+            <a href="#guides" className="hover:text-amber-400 transition-colors">Как играть</a>
             <a href="#scenarios" className="hover:text-amber-400 transition-colors">Подбор</a>
-            <a href="#how-it-works" className="hover:text-amber-400 transition-colors">Как играть</a>
+            <a href="#how-it-works" className="hover:text-amber-400 transition-colors">Вход по коду</a>
             <a href="#faq" className="hover:text-amber-400 transition-colors">FAQ</a>
           </nav>
 
@@ -144,18 +145,21 @@ export default function LandingHub({ onSelectGame, onPreloadGame }) {
             <div className="lg:col-span-7 space-y-6 text-center lg:text-left">
               <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-500/12 border border-amber-500/30 text-amber-300 text-xs font-extrabold uppercase tracking-wider shadow-sm">
                 <Sparkles className="w-3.5 h-3.5 text-amber-400" />
-                <span>Работает в браузере, без регистрации</span>
+                <span>Собери друзей и погнали</span>
               </div>
 
-              <h1 className="font-display text-3xl sm:text-5xl lg:text-[3.25rem] font-black tracking-tight text-white leading-[1.1]">
-                Настольные игры{' '}
+              <h1 className="font-display text-3xl sm:text-5xl lg:text-[3.25rem] font-black tracking-tight text-white leading-[1.12]">
+                Настолки для тусовки{' '}
                 <span className="bg-gradient-to-r from-amber-300 via-amber-400 to-orange-400 bg-clip-text text-transparent">
-                  для компании с телефона
+                  без коробок и лишней мороки
                 </span>
               </h1>
 
               <p className="text-base sm:text-lg text-slate-300 max-w-2xl mx-auto lg:mx-0 leading-relaxed font-medium">
-                Не нужно таскать коробки с картами или просить друзей качать приложения. Кто-то один открывает комнату по коду, остальные заходят за пять секунд. Если интернета нет, три игры идут на одном экране.
+                <HighlightText
+                  text="Не нужно раскладывать карточки или заставлять всех качать приложения. Кто-то один создаёт стол, остальные залетают по *4-значному коду*. А если связи нет вообще, три игры спокойно работают *на одном телефоне*."
+                  highlightClass="text-amber-300 font-extrabold"
+                />
               </p>
 
               {/* Главные CTA */}
@@ -178,14 +182,14 @@ export default function LandingHub({ onSelectGame, onPreloadGame }) {
                 </button>
               </div>
 
-              {/* Лента реальных цифр платформы */}
+              {/* Короткие карточки преимуществ */}
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
                 {PLATFORM_STATS.map((stat) => (
                   <div
                     key={stat.label}
                     className="p-3.5 rounded-2xl bg-slate-900/75 border border-slate-800/90 text-left backdrop-blur-sm"
                   >
-                    <div className="font-display text-xl sm:text-2xl font-black text-white">
+                    <div className="font-display text-lg sm:text-xl font-black text-white">
                       {stat.value}
                     </div>
                     <div className="text-xs font-bold text-amber-400 mt-0.5">{stat.label}</div>
@@ -206,7 +210,7 @@ export default function LandingHub({ onSelectGame, onPreloadGame }) {
                   <span className="text-xs font-mono font-bold text-slate-400">PIN / QR / 1 экран</span>
                 </div>
 
-                {/* Веер арт-карт Мафии (оптимизированный WebP) */}
+                {/* Веер арт-карт Мафии */}
                 <div className="grid grid-cols-3 gap-2.5 sm:gap-3 my-2">
                   {[
                     { src: '/assets/roles/sheriff.webp', name: 'Шериф', role: 'Город', tilt: '-rotate-2' },
@@ -234,17 +238,17 @@ export default function LandingHub({ onSelectGame, onPreloadGame }) {
                   ))}
                 </div>
 
-                {/* Быстрый выбор режима под момент */}
+                {/* Быстрый выбор режима */}
                 <div className="mt-5 pt-4 border-t border-slate-800/90 space-y-2.5">
                   <div className="text-xs font-extrabold uppercase tracking-wider text-slate-400">
-                    Быстрый старт в 1 нажатие:
+                    Запустить сразу:
                   </div>
                   <div className="flex flex-wrap gap-2">
                     {[
                       { id: 'mafia', label: '🎭 Мафия' },
                       { id: 'bunker', label: '☢️ Бункер 3.1' },
                       { id: 'spy', label: '🕵️‍♂️ Шпион' },
-                      { id: 'danetki', label: '🧩 Данетки (338)' }
+                      { id: 'danetki', label: '🧩 Данетки' }
                     ].map((quick) => (
                       <button
                         key={quick.id}
@@ -276,10 +280,10 @@ export default function LandingHub({ onSelectGame, onPreloadGame }) {
                   <span>Все игры</span>
                 </div>
                 <h2 className="font-display text-2xl sm:text-3xl font-black text-white">
-                  Семь игр на выбор
+                  Семь игр на вечер
                 </h2>
                 <p className="text-sm text-slate-400 mt-1.5 max-w-2xl">
-                  Запускайте любую сразу или откройте обзор, чтобы быстро объяснить правила друзьям.
+                  Выбирайте любую по настроению или откройте краткие правила, чтобы быстро объяснить друзьям.
                 </p>
               </div>
               <div className="text-xs font-mono font-bold text-slate-400 shrink-0">
@@ -287,7 +291,7 @@ export default function LandingHub({ onSelectGame, onPreloadGame }) {
               </div>
             </div>
 
-            {/* Фильтры форматов и жанров (полноширинная полоса без обрезки) */}
+            {/* Фильтры форматов и жанров */}
             <div className="flex flex-wrap items-center gap-2">
               {FILTER_TABS.map((tab) => {
                 const active = activeFilter === tab.id;
@@ -316,8 +320,8 @@ export default function LandingHub({ onSelectGame, onPreloadGame }) {
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
             {filteredGames.map((game, idx) => {
-              const isLoneBottom =
-                filteredGames.length === 7 && idx === 6;
+              const isLoneBottom = filteredGames.length === 7 && idx === 6;
+              const hlClass = game.accent.highlight || 'text-white font-extrabold';
               return (
                 <article
                   key={game.id}
@@ -370,10 +374,10 @@ export default function LandingHub({ onSelectGame, onPreloadGame }) {
                     </div>
 
                     <p className="text-xs sm:text-sm text-slate-300 mt-3 leading-relaxed">
-                      {game.shortDesc}
+                      <HighlightText text={game.shortDesc} highlightClass={hlClass} />
                     </p>
 
-                    {/* Метрики игры */}
+                    {/* Теги игры */}
                     <div className="flex flex-wrap gap-1.5 mt-4">
                       {game.metrics.map((m) => (
                         <span
@@ -405,7 +409,7 @@ export default function LandingHub({ onSelectGame, onPreloadGame }) {
                       title={`Правила и обзор: ${game.title}`}
                     >
                       <BookOpen className="w-4 h-4 text-slate-400" />
-                      <span>Обзор и правила</span>
+                      <span>Правила</span>
                     </button>
                   </div>
                 </article>
@@ -421,19 +425,20 @@ export default function LandingHub({ onSelectGame, onPreloadGame }) {
           <div className="mb-8">
             <div className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-widest text-amber-400 mb-2">
               <BookOpen className="w-4 h-4" />
-              <span>Подробно про каждую</span>
+              <span>Быстрый разбор</span>
             </div>
             <h2 className="font-display text-2xl sm:text-3xl font-black text-white">
               Как устроена каждая игра
             </h2>
             <p className="text-sm text-slate-400 mt-1.5 max-w-2xl">
-              Здесь собраны роли, состав колод и короткий разбор каждого режима.
+              Раскройте нужную карточку, чтобы за минуту понять суть, приколы и как проходит партия.
             </p>
           </div>
 
           <div className="space-y-4">
             {GAMES_CATALOG.map((game, idx) => {
               const isExpanded = expandedGameGuideId === game.id;
+              const hlClass = game.accent.highlight || 'text-white font-extrabold';
               return (
                 <div
                   key={game.id}
@@ -471,7 +476,7 @@ export default function LandingHub({ onSelectGame, onPreloadGame }) {
                           </span>
                         </div>
                         <p className="text-xs sm:text-sm text-slate-300 mt-1 line-clamp-2 sm:line-clamp-none">
-                          {game.subtitle} ({game.metrics[0]})
+                          {game.subtitle}
                         </p>
                       </div>
                     </div>
@@ -493,17 +498,19 @@ export default function LandingHub({ onSelectGame, onPreloadGame }) {
                       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 pt-4">
                         <div className="lg:col-span-7 space-y-4">
                           <p className="text-sm sm:text-base text-slate-200 leading-relaxed">
-                            {game.shortDesc}
+                            <HighlightText text={game.shortDesc} highlightClass={hlClass} />
                           </p>
 
                           <div className="space-y-2">
                             <div className="text-xs font-extrabold uppercase tracking-wider text-slate-400">
-                              Что есть в этой версии:
+                              Почему заходит на ура:
                             </div>
                             {game.highlights.map((h) => (
                               <div key={h} className="flex items-start gap-2.5 text-xs sm:text-sm text-slate-300 leading-relaxed">
                                 <CheckCircle2 className={`w-4 h-4 shrink-0 mt-0.5 ${game.accent.text}`} />
-                                <span>{h}</span>
+                                <span>
+                                  <HighlightText text={h} highlightClass={hlClass} />
+                                </span>
                               </div>
                             ))}
                           </div>
@@ -519,7 +526,9 @@ export default function LandingHub({ onSelectGame, onPreloadGame }) {
                                 <span className={`w-5 h-5 rounded-md font-mono font-black text-[11px] flex items-center justify-center shrink-0 bg-slate-900 border border-slate-700 ${game.accent.text}`}>
                                   {sIdx + 1}
                                 </span>
-                                <span>{step}</span>
+                                <span>
+                                  <HighlightText text={step} highlightClass={hlClass} />
+                                </span>
                               </div>
                             ))}
                           </div>
@@ -550,10 +559,10 @@ export default function LandingHub({ onSelectGame, onPreloadGame }) {
           <div className="mb-8">
             <div className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-widest text-amber-400 mb-2">
               <Users className="w-4 h-4" />
-              <span>Под разные ситуации</span>
+              <span>Под разные тусовки</span>
             </div>
             <h2 className="font-display text-2xl sm:text-3xl font-black text-white">
-              Что выбрать на вечер
+              Во что залететь прямо сейчас
             </h2>
           </div>
 
@@ -568,7 +577,9 @@ export default function LandingHub({ onSelectGame, onPreloadGame }) {
                     {sc.tag}
                   </span>
                   <h3 className="font-display text-lg font-black text-white">{sc.title}</h3>
-                  <p className="text-xs sm:text-sm text-slate-400 mt-1.5 leading-relaxed">{sc.desc}</p>
+                  <p className="text-xs sm:text-sm text-slate-400 mt-1.5 leading-relaxed">
+                    <HighlightText text={sc.desc} highlightClass="text-slate-200 font-bold" />
+                  </p>
                 </div>
 
                 <div className="space-y-2 mt-5 pt-4 border-t border-slate-800">
@@ -616,7 +627,7 @@ export default function LandingHub({ onSelectGame, onPreloadGame }) {
                 Как зайти за стол
               </h2>
               <p className="text-sm text-slate-400 mt-2 leading-relaxed">
-                Комнаты работают в браузере и обновляются сразу у всех игроков. Без рекламы и платных подписок.
+                Комнаты работают в браузере и сразу обновляются у всех друзей. Без рекламы и платных подписок.
               </p>
             </div>
 
@@ -635,7 +646,9 @@ export default function LandingHub({ onSelectGame, onPreloadGame }) {
                       <span className="font-mono text-sm font-black text-slate-600">{item.step}</span>
                     </div>
                     <h3 className="text-base font-black text-white">{item.title}</h3>
-                    <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">{item.desc}</p>
+                    <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">
+                      <HighlightText text={item.desc} highlightClass="text-amber-300 font-bold" />
+                    </p>
                   </div>
                 );
               })}
@@ -678,7 +691,7 @@ export default function LandingHub({ onSelectGame, onPreloadGame }) {
                   </button>
                   {open && (
                     <div className="px-5 pb-5 text-xs sm:text-sm text-slate-300 leading-relaxed border-t border-slate-800/80 pt-3 animate-fadeIn">
-                      {item.a}
+                      <HighlightText text={item.a} highlightClass="text-amber-300 font-bold" />
                     </div>
                   )}
                 </div>

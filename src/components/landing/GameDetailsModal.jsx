@@ -1,6 +1,7 @@
-// src/components/landing/GameDetailsModal.jsx - Модальное окно с подробными правилами и обзором игры
+// src/components/landing/GameDetailsModal.jsx - Модальное окно с обзором и правилами игры
 import React, { useEffect } from 'react';
 import { X, Play, Users, Clock, Sparkles, CheckCircle2, Smartphone, Globe } from 'lucide-react';
+import HighlightText from '../common/HighlightText';
 
 export default function GameDetailsModal({ game, onClose, onPlay }) {
   useEffect(() => {
@@ -13,6 +14,8 @@ export default function GameDetailsModal({ game, onClose, onPlay }) {
   }, [game, onClose]);
 
   if (!game) return null;
+
+  const hlClass = game.accent.highlight || 'text-white font-extrabold';
 
   return (
     <div
@@ -61,7 +64,6 @@ export default function GameDetailsModal({ game, onClose, onPlay }) {
 
         {/* Прокручиваемое описание */}
         <div className="p-5 sm:p-6 overflow-y-auto space-y-6 text-sm text-slate-300">
-          {/* Форматы и превью карт Мафии, если есть */}
           <div className="flex flex-wrap gap-2">
             {game.modes.includes('online') && (
               <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-sky-500/10 border border-sky-500/30 text-sky-300 text-xs font-bold">
@@ -72,19 +74,19 @@ export default function GameDetailsModal({ game, onClose, onPlay }) {
             {game.modes.includes('local') && (
               <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-300 text-xs font-bold">
                 <Smartphone className="w-3.5 h-3.5" />
-                Режим на 1 телефоне (Pass & Play)
+                Можно на 1 телефоне
               </span>
             )}
           </div>
 
           <p className="text-sm sm:text-base text-slate-200 leading-relaxed">
-            {game.shortDesc}
+            <HighlightText text={game.shortDesc} highlightClass={hlClass} />
           </p>
 
           {game.featuredImages && game.featuredImages.length > 0 && (
             <div className="space-y-2">
               <div className="text-xs font-extrabold uppercase tracking-wider text-slate-400">
-                Коллекционные карты ролей в стиле тёмного нуара
+                Карты ролей в тёмном нуаре
               </div>
               <div className="grid grid-cols-3 gap-3">
                 {game.featuredImages.map((src) => (
@@ -109,7 +111,7 @@ export default function GameDetailsModal({ game, onClose, onPlay }) {
           <div className="space-y-2.5">
             <h3 className="text-xs font-extrabold uppercase tracking-wider text-slate-400 flex items-center gap-2">
               <Sparkles className={`w-4 h-4 ${game.accent.text}`} />
-              <span>Что есть в этой версии</span>
+              <span>Почему это весело</span>
             </h3>
             <div className="space-y-2">
               {game.highlights.map((item) => (
@@ -118,7 +120,9 @@ export default function GameDetailsModal({ game, onClose, onPlay }) {
                   className="p-3.5 rounded-2xl bg-slate-950/80 border border-slate-800/90 flex items-start gap-2.5 text-xs sm:text-sm leading-relaxed"
                 >
                   <CheckCircle2 className={`w-4 h-4 shrink-0 mt-0.5 ${game.accent.text}`} />
-                  <span>{item}</span>
+                  <span>
+                    <HighlightText text={item} highlightClass={hlClass} />
+                  </span>
                 </div>
               ))}
             </div>
@@ -127,7 +131,7 @@ export default function GameDetailsModal({ game, onClose, onPlay }) {
           {/* Как проходит партия */}
           <div className="space-y-2.5">
             <h3 className="text-xs font-extrabold uppercase tracking-wider text-slate-400">
-              Как идёт партия (3 шага)
+              Как идёт партия
             </h3>
             <ol className="space-y-2.5">
               {game.howToPlay.map((step, idx) => (
@@ -138,7 +142,9 @@ export default function GameDetailsModal({ game, onClose, onPlay }) {
                   <span className={`w-6 h-6 rounded-lg font-mono font-black text-xs flex items-center justify-center shrink-0 bg-slate-800 border border-slate-700 ${game.accent.text}`}>
                     {idx + 1}
                   </span>
-                  <span className="text-xs sm:text-sm leading-relaxed text-slate-300">{step}</span>
+                  <span className="text-xs sm:text-sm leading-relaxed text-slate-300">
+                    <HighlightText text={step} highlightClass={hlClass} />
+                  </span>
                 </li>
               ))}
             </ol>
