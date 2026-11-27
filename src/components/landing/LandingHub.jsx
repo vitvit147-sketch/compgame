@@ -40,20 +40,20 @@ const HOW_IT_WORKS_STEPS = [
   {
     step: '01',
     icon: Compass,
-    title: 'Выберите игру под компанию',
-    desc: 'От быстрой разминки в «Стикеры» или «Шпиона» за 5 минут до глубокой «Мафии», «Криминалиста» или «Бункера 3.1».'
+    title: 'Выбираете игру',
+    desc: 'Смотрите описание прямо на этой странице и жмёте «Играть».'
   },
   {
     step: '02',
     icon: QrCode,
-    title: 'Откройте стол и покажите код',
-    desc: 'Организатор создаёт комнату за 2 секунды — друзья вводят 4-значный PIN или сканируют QR-код без регистрации.'
+    title: 'Создаёте комнату',
+    desc: 'Хост открывает стол и показывает друзьям QR или 4-значный PIN.'
   },
   {
     step: '03',
     icon: Zap,
-    title: 'Играйте прямо со смартфонов',
-    desc: 'Тайные роли, карточки характеристик, голосование и кнопка «БАХ!» синхронизируются мгновенно у всех участников.'
+    title: 'Играете со своих экранов',
+    desc: 'Роли, карты и голосование сразу приходят на телефоны, без аккаунтов.'
   }
 ];
 
@@ -144,18 +144,18 @@ export default function LandingHub({ onSelectGame, onPreloadGame }) {
             <div className="lg:col-span-7 space-y-6 text-center lg:text-left">
               <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-500/12 border border-amber-500/30 text-amber-300 text-xs font-extrabold uppercase tracking-wider shadow-sm">
                 <Sparkles className="w-3.5 h-3.5 text-amber-400" />
-                <span>Без коробок, карт, установки и регистрации</span>
+                <span>Работает в браузере, без регистрации</span>
               </div>
 
               <h1 className="font-display text-3xl sm:text-5xl lg:text-[3.25rem] font-black tracking-tight text-white leading-[1.1]">
-                Вечеринка начинается{' '}
+                Настольные игры{' '}
                 <span className="bg-gradient-to-r from-amber-300 via-amber-400 to-orange-400 bg-clip-text text-transparent">
-                  в одном браузере
+                  для компании с телефона
                 </span>
               </h1>
 
               <p className="text-base sm:text-lg text-slate-300 max-w-2xl mx-auto lg:mx-0 leading-relaxed font-medium">
-                7 культовых игр для живой компании и онлайн-посиделок: раздавайте роли со смартфонов по PIN-коду или передавайте один телефон по кругу даже в дороге.
+                Не нужно таскать коробки с картами или просить друзей качать приложения. Кто-то один открывает комнату по коду, остальные заходят за пять секунд. Если интернета нет, три игры идут на одном экране.
               </p>
 
               {/* Главные CTA */}
@@ -201,9 +201,9 @@ export default function LandingHub({ onSelectGame, onPreloadGame }) {
                 <div className="flex items-center justify-between mb-4">
                   <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-purple-500/15 border border-purple-500/35 text-purple-300 text-[11px] font-black uppercase tracking-wider">
                     <Sparkles className="w-3 h-3" />
-                    Атмосфера и эстетика
+                    Карты ролей Мафии
                   </span>
-                  <span className="text-xs font-mono font-bold text-slate-400">PIN • QR • Pass&Play</span>
+                  <span className="text-xs font-mono font-bold text-slate-400">PIN / QR / 1 экран</span>
                 </div>
 
                 {/* Веер арт-карт Мафии (оптимизированный WebP) */}
@@ -273,13 +273,13 @@ export default function LandingHub({ onSelectGame, onPreloadGame }) {
               <div>
                 <div className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-widest text-amber-400 mb-2">
                   <Layers className="w-4 h-4" />
-                  <span>Игровой каталог</span>
+                  <span>Все игры</span>
                 </div>
                 <h2 className="font-display text-2xl sm:text-3xl font-black text-white">
-                  Все 7 игр для компании
+                  Семь игр на выбор
                 </h2>
                 <p className="text-sm text-slate-400 mt-1.5 max-w-2xl">
-                  Запускайте нужную игру сразу или откройте краткую карточку правил, чтобы быстро объяснить механику новичкам.
+                  Запускайте любую сразу или откройте обзор, чтобы быстро объяснить правила друзьям.
                 </p>
               </div>
               <div className="text-xs font-mono font-bold text-slate-400 shrink-0">
@@ -421,13 +421,13 @@ export default function LandingHub({ onSelectGame, onPreloadGame }) {
           <div className="mb-8">
             <div className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-widest text-amber-400 mb-2">
               <BookOpen className="w-4 h-4" />
-              <span>Энциклопедия игр</span>
+              <span>Подробно про каждую</span>
             </div>
             <h2 className="font-display text-2xl sm:text-3xl font-black text-white">
-              Подробный разбор правил и механик
+              Как устроена каждая игра
             </h2>
             <p className="text-sm text-slate-400 mt-1.5 max-w-2xl">
-              Не помните, как работает Судмедэксперт в «Криминалисте» или какие режимы есть в «Бункере 3.1»? Разверните карточку любой игры — здесь собраны ключевые роли, база карточек и ход партии.
+              Здесь собраны роли, состав колод и короткий разбор каждого режима.
             </p>
           </div>
 
@@ -471,7 +471,7 @@ export default function LandingHub({ onSelectGame, onPreloadGame }) {
                           </span>
                         </div>
                         <p className="text-xs sm:text-sm text-slate-300 mt-1 line-clamp-2 sm:line-clamp-none">
-                          {game.subtitle} — {game.metrics.join(' • ')}
+                          {game.subtitle} ({game.metrics[0]})
                         </p>
                       </div>
                     </div>
@@ -498,7 +498,7 @@ export default function LandingHub({ onSelectGame, onPreloadGame }) {
 
                           <div className="space-y-2">
                             <div className="text-xs font-extrabold uppercase tracking-wider text-slate-400">
-                              Что внутри этой версии:
+                              Что есть в этой версии:
                             </div>
                             {game.highlights.map((h) => (
                               <div key={h} className="flex items-start gap-2.5 text-xs sm:text-sm text-slate-300 leading-relaxed">
@@ -512,7 +512,7 @@ export default function LandingHub({ onSelectGame, onPreloadGame }) {
                         <div className="lg:col-span-5 flex flex-col justify-between gap-4 p-4 sm:p-5 rounded-2xl bg-slate-950/75 border border-slate-800/90">
                           <div className="space-y-3">
                             <div className="text-xs font-extrabold uppercase tracking-wider text-slate-400">
-                              Кратко о ходе партии:
+                              Как идёт партия:
                             </div>
                             {game.howToPlay.map((step, sIdx) => (
                               <div key={step} className="flex items-start gap-2.5 text-xs text-slate-300 leading-relaxed">
@@ -550,10 +550,10 @@ export default function LandingHub({ onSelectGame, onPreloadGame }) {
           <div className="mb-8">
             <div className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-widest text-amber-400 mb-2">
               <Users className="w-4 h-4" />
-              <span>Под любую компанию</span>
+              <span>Под разные ситуации</span>
             </div>
             <h2 className="font-display text-2xl sm:text-3xl font-black text-white">
-              Какую игру выбрать прямо сейчас?
+              Что выбрать на вечер
             </h2>
           </div>
 
@@ -610,13 +610,13 @@ export default function LandingHub({ onSelectGame, onPreloadGame }) {
             <div className="max-w-2xl mb-8">
               <div className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-widest text-amber-400 mb-2">
                 <ShieldCheck className="w-4 h-4" />
-                <span>Старт за 10 секунд</span>
+                <span>Без установки</span>
               </div>
               <h2 className="font-display text-2xl sm:text-3xl font-black text-white">
-                Как работают онлайн-столы
+                Как зайти за стол
               </h2>
               <p className="text-sm text-slate-400 mt-2 leading-relaxed">
-                Всё работает в обычном браузере и синхронизируется в реальном времени. Никакой рекламы, подписок и обязательных приложений.
+                Комнаты работают в браузере и обновляются сразу у всех игроков. Без рекламы и платных подписок.
               </p>
             </div>
 
@@ -650,10 +650,10 @@ export default function LandingHub({ onSelectGame, onPreloadGame }) {
           <div className="text-center mb-8">
             <div className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-widest text-amber-400 mb-2">
               <HelpCircle className="w-4 h-4" />
-              <span>Частые вопросы</span>
+              <span>Вопросы</span>
             </div>
             <h2 className="font-display text-2xl sm:text-3xl font-black text-white">
-              Всё, что нужно знать перед стартом
+              Коротко о главном
             </h2>
           </div>
 
@@ -698,7 +698,7 @@ export default function LandingHub({ onSelectGame, onPreloadGame }) {
             <div>
               <div className="font-display text-sm font-black text-white">PARTY GAMES HUB</div>
               <div className="text-xs text-slate-500">
-                7 настольных игр для компании • Работает на iOS, Android и ПК
+                7 настольных игр в браузере для iOS, Android и ПК
               </div>
             </div>
           </div>

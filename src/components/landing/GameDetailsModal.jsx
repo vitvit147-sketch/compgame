@@ -109,7 +109,7 @@ export default function GameDetailsModal({ game, onClose, onPlay }) {
           <div className="space-y-2.5">
             <h3 className="text-xs font-extrabold uppercase tracking-wider text-slate-400 flex items-center gap-2">
               <Sparkles className={`w-4 h-4 ${game.accent.text}`} />
-              <span>Фишки версии в Party Hub</span>
+              <span>Что есть в этой версии</span>
             </h3>
             <div className="space-y-2">
               {game.highlights.map((item) => (
@@ -127,7 +127,7 @@ export default function GameDetailsModal({ game, onClose, onPlay }) {
           {/* Как проходит партия */}
           <div className="space-y-2.5">
             <h3 className="text-xs font-extrabold uppercase tracking-wider text-slate-400">
-              Как проходит партия (3 шага)
+              Как идёт партия (3 шага)
             </h3>
             <ol className="space-y-2.5">
               {game.howToPlay.map((step, idx) => (
