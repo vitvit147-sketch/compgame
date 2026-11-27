@@ -22,12 +22,23 @@ export default function DanetkiHome({
   onStartLocalGame,
   errorMessage,
   setErrorMessage,
-  completedIds = []
+  completedIds = [],
+  initialRoomCode = ''
 }) {
-  const [playMode, setPlayMode] = useState('local'); // 'local' | 'online'
+  const detectedRoom = (() => {
+    if (initialRoomCode) return initialRoomCode;
+    try {
+      const params = new URLSearchParams(window.location.search);
+      return (params.get('danetki_room') || params.get('room') || '').replace(/\D/g, '').slice(0, 5);
+    } catch {
+      return '';
+    }
+  })();
+
+  const [playMode, setPlayMode] = useState(() => (detectedRoom ? 'online' : 'local')); // 'local' | 'online'
   const [selectedCategory, setSelectedCategory] = useState('all');
   const [playerName, setPlayerName] = useState(getSavedDanetkiName() || '');
-  const [roomCodeInput, setRoomCodeInput] = useState('');
+  const [roomCodeInput, setRoomCodeInput] = useState(detectedRoom);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [showCatalog, setShowCatalog] = useState(false);
   const [showRules, setShowRules] = useState(false);

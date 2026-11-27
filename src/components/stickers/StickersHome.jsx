@@ -10,10 +10,10 @@ import {
 import { STICKERS_CATEGORIES } from '../../data/stickersData';
 import { sounds } from '../../utils/soundEffects';
 
-export default function StickersHome({ onBackToHub, errorMessage, setErrorMessage }) {
-  const [activeTab, setActiveTab] = useState('create'); // 'create' | 'join'
+export default function StickersHome({ onBackToHub, errorMessage, setErrorMessage, initialRoomCode = '' }) {
+  const [activeTab, setActiveTab] = useState(() => (initialRoomCode ? 'join' : 'create')); // 'create' | 'join'
   const [playerName, setPlayerName] = useState('');
-  const [roomCode, setRoomCode] = useState('');
+  const [roomCode, setRoomCode] = useState(initialRoomCode || '');
   const [selectedCategory, setSelectedCategory] = useState('all');
   const [timerSeconds, setTimerSeconds] = useState(60);
   const [showRulesModal, setShowRulesModal] = useState(false);
@@ -22,13 +22,15 @@ export default function StickersHome({ onBackToHub, errorMessage, setErrorMessag
     const saved = getSavedStickersName();
     if (saved) setPlayerName(saved);
 
-    const params = new URLSearchParams(window.location.search);
-    const codeParam = params.get('stickers_room');
-    if (codeParam) {
-      setRoomCode(codeParam.trim().toUpperCase());
-      setActiveTab('join');
+    if (!initialRoomCode) {
+      const params = new URLSearchParams(window.location.search);
+      const codeParam = params.get('stickers_room') || params.get('room');
+      if (codeParam) {
+        setRoomCode(codeParam.trim().toUpperCase());
+        setActiveTab('join');
+      }
     }
-  }, []);
+  }, [initialRoomCode]);
 
   const handleCreate = (e) => {
     e.preventDefault();

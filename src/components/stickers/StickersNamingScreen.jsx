@@ -8,22 +8,15 @@ import { getRandomSticker, STICKERS_DATABASE } from '../../data/stickersData';
 import { sounds } from '../../utils/soundEffects';
 
 export default function StickersNamingScreen({ roomData, onLeaveRoom }) {
-  const [characterText, setCharacterText] = useState('');
-  const [characterHint, setCharacterHint] = useState('');
-  const [isEditing, setIsEditing] = useState(true);
-  const [showExitModal, setShowExitModal] = useState(false);
-
-  if (!roomData) return null;
-
   const {
-    code,
-    isHost,
+    code = '',
+    isHost = false,
     players = [],
     assignments = {},
     stickers = {},
-    myPlayerId,
+    myPlayerId = '',
     settings = {}
-  } = roomData;
+  } = roomData || {};
 
   // Игрок, которому я загадываю персонажа
   const targetPlayerId = assignments[myPlayerId];
@@ -31,14 +24,21 @@ export default function StickersNamingScreen({ roomData, onLeaveRoom }) {
 
   // Стикер, который я уже записал для него (если есть)
   const mySubmittedSticker = targetPlayerId ? stickers[targetPlayerId] : null;
-  const isAlreadyReady = mySubmittedSticker && mySubmittedSticker.isReady && mySubmittedSticker.text;
+  const isAlreadyReady = Boolean(mySubmittedSticker && mySubmittedSticker.isReady && mySubmittedSticker.text);
+
+  const [characterText, setCharacterText] = useState(() => (isAlreadyReady ? mySubmittedSticker.text : ''));
+  const [characterHint, setCharacterHint] = useState('');
+  const [isEditing, setIsEditing] = useState(() => !isAlreadyReady);
+  const [showExitModal, setShowExitModal] = useState(false);
 
   useEffect(() => {
-    if (isAlreadyReady && !characterText) {
-      setCharacterText(mySubmittedSticker.text);
+    if (isAlreadyReady && mySubmittedSticker?.text) {
+      setCharacterText(prev => prev || mySubmittedSticker.text);
       setIsEditing(false);
     }
-  }, [isAlreadyReady, mySubmittedSticker]);
+  }, [isAlreadyReady, mySubmittedSticker?.text]);
+
+  if (!roomData) return null;
 
   // Подсчёт готовых игроков
   const totalPlayers = players.length;

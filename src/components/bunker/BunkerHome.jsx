@@ -1,5 +1,5 @@
 // src/components/bunker/BunkerHome.jsx - Просторный мобильный экран входа и создания игры «Бункер»
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { bunkerSocket, bunkerPlayerId, getSavedBunkerName, saveBunkerName } from '../../utils/bunkerSocket';
 import { sounds } from '../../utils/soundEffects';
 import GameHeader from '../common/GameHeader';
@@ -17,35 +17,30 @@ import {
 
 const BUNKER_AVATARS = ['🦺', '👨‍🔬', '👩‍🚀', '🥽', '🛠️', '🧬', '🔬', '📻'];
 
-export default function BunkerHome({ onBackToHub, errorMessage, setErrorMessage }) {
+export default function BunkerHome({ onBackToHub, errorMessage, setErrorMessage, initialRoomCode = '' }) {
   const [playerName, setPlayerName] = useState(getSavedBunkerName() || '');
   const [selectedAvatar, setSelectedAvatar] = useState('🦺');
-  const [roomCode, setRoomCode] = useState('');
-  const [isCreating, setIsCreating] = useState(false);
-  const [isJoining, setIsJoining] = useState(false);
+  const [roomCode, setRoomCode] = useState(() => {
+    if (initialRoomCode) return initialRoomCode;
+    try {
+      const params = new URLSearchParams(window.location.search);
+      return (params.get('bunker_room') || params.get('room') || '').replace(/\D/g, '').slice(0, 5);
+    } catch {
+      return '';
+    }
+  });
+  const [creatingPending, setCreatingPending] = useState(false);
+  const [joiningPending, setJoiningPending] = useState(false);
+
+  const isCreating = creatingPending && !errorMessage;
+  const isJoining = joiningPending && !errorMessage;
 
   // Настройка времени выступления на этапе создания (превью для хоста)
   const [speechTimerPreset, setSpeechTimerPreset] = useState(45);
 
-  // Автозаполнение из URL ?room=XXXX
-  useEffect(() => {
-    const params = new URLSearchParams(window.location.search);
-    const roomParam = params.get('room');
-    if (roomParam) {
-      setRoomCode(roomParam.trim());
-    }
-  }, []);
-
-  // Сброс загрузки при ошибке
-  useEffect(() => {
-    if (errorMessage) {
-      setIsCreating(false);
-      setIsJoining(false);
-    }
-  }, [errorMessage]);
-
   const handleCreateRoom = () => {
-    setIsCreating(true);
+    setErrorMessage('');
+    setCreatingPending(true);
     const baseName = playerName.trim() || `Выживший ${Math.floor(Math.random() * 900) + 100}`;
     const fullName = `${selectedAvatar} ${baseName.replace(/^[\p{Emoji}\s]+/u, '')}`.trim();
     saveBunkerName(fullName);
@@ -63,7 +58,8 @@ export default function BunkerHome({ onBackToHub, errorMessage, setErrorMessage 
       setErrorMessage('Введите номер стола (например 4819)');
       return;
     }
-    setIsJoining(true);
+    setErrorMessage('');
+    setJoiningPending(true);
     const baseName = playerName.trim() || `Выживший ${Math.floor(Math.random() * 900) + 100}`;
     const fullName = `${selectedAvatar} ${baseName.replace(/^[\p{Emoji}\s]+/u, '')}`.trim();
     saveBunkerName(fullName);

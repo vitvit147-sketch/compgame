@@ -16,11 +16,21 @@ import {
   HelpCircle
 } from 'lucide-react';
 
-export default function MafiaOnlineHome({ onBackToHub, onSelectOfflineMode, errorMessage, setErrorMessage }) {
+export default function MafiaOnlineHome({ onBackToHub, onSelectOfflineMode, errorMessage, setErrorMessage, initialRoomCode = '' }) {
   const [playerName, setPlayerName] = useState(getSavedMafiaPlayerName() || '');
-  const [roomCode, setRoomCode] = useState('');
+  const [roomCode, setRoomCode] = useState(() => {
+    if (initialRoomCode) return initialRoomCode;
+    try {
+      const params = new URLSearchParams(window.location.search);
+      return (params.get('mafia_room') || params.get('room') || '').replace(/\D/g, '').slice(0, 5);
+    } catch {
+      return '';
+    }
+  });
   const [activeTab, setActiveTab] = useState('join'); // 'host' | 'join'
-  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submittingPending, setSubmittingPending] = useState(false);
+
+  const isSubmitting = submittingPending && !errorMessage;
 
   const handleCreateRoom = () => {
     sounds.playTap();
@@ -29,7 +39,7 @@ export default function MafiaOnlineHome({ onBackToHub, onSelectOfflineMode, erro
       return;
     }
     setErrorMessage('');
-    setIsSubmitting(true);
+    setSubmittingPending(true);
     saveMafiaPlayerName(playerName);
     mafiaOnlineSocket.emit('create_room', { playerName: playerName.trim() });
   };
@@ -46,7 +56,7 @@ export default function MafiaOnlineHome({ onBackToHub, onSelectOfflineMode, erro
       return;
     }
     setErrorMessage('');
-    setIsSubmitting(true);
+    setSubmittingPending(true);
     saveMafiaPlayerName(playerName);
     mafiaOnlineSocket.emit('join_room', {
       roomCode: roomCode.trim(),

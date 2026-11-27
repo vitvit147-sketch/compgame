@@ -1,21 +1,20 @@
 import React, { useEffect } from 'react';
 import confetti from 'canvas-confetti';
-import { Trophy, RotateCcw, Skull, Users } from 'lucide-react';
+import { Trophy, RotateCcw } from 'lucide-react';
 import { sound } from '../utils/audio';
 
 export function VictoryModal({ victoryInfo, players, onRestart }) {
-  if (!victoryInfo) return null;
-
   useEffect(() => {
+    if (!victoryInfo) return;
     sound.playMorning();
-    // Запуск праздничного конфетти
+    let timerId = null;
     try {
       confetti({
         particleCount: 120,
         spread: 80,
         origin: { y: 0.6 }
       });
-      setTimeout(() => {
+      timerId = setTimeout(() => {
         confetti({
           particleCount: 80,
           angle: 60,
@@ -29,10 +28,15 @@ export function VictoryModal({ victoryInfo, players, onRestart }) {
           origin: { x: 1 }
         });
       }, 350);
-    } catch (e) {
-      console.error(e);
+    } catch (err) {
+      console.error(err);
     }
+    return () => {
+      if (timerId) clearTimeout(timerId);
+    };
   }, [victoryInfo]);
+
+  if (!victoryInfo) return null;
 
   return (
     <div className="modal-backdrop victory-backdrop">

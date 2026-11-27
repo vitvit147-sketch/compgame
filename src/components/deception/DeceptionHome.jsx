@@ -15,12 +15,23 @@ import {
   Sparkles
 } from 'lucide-react';
 
-export default function DeceptionHome({ onBackToHub, errorMessage, setErrorMessage }) {
+export default function DeceptionHome({ onBackToHub, errorMessage, setErrorMessage, initialRoomCode = '' }) {
   const [playerName, setPlayerName] = useState(getSavedDeceptionName() || '');
-  const [roomCode, setRoomCode] = useState('');
+  const [roomCode, setRoomCode] = useState(() => {
+    if (initialRoomCode) return initialRoomCode;
+    try {
+      const params = new URLSearchParams(window.location.search);
+      return (params.get('crime_room') || params.get('room') || '').replace(/\D/g, '').slice(0, 5);
+    } catch {
+      return '';
+    }
+  });
   const [showRules, setShowRules] = useState(false);
-  const [isCreating, setIsCreating] = useState(false);
-  const [isJoining, setIsJoining] = useState(false);
+  const [creatingPending, setCreatingPending] = useState(false);
+  const [joiningPending, setJoiningPending] = useState(false);
+
+  const isCreating = creatingPending && !errorMessage;
+  const isJoining = joiningPending && !errorMessage;
 
   const handleCreate = () => {
     sounds.playTap();
@@ -29,7 +40,7 @@ export default function DeceptionHome({ onBackToHub, errorMessage, setErrorMessa
       return;
     }
     setErrorMessage('');
-    setIsCreating(true);
+    setCreatingPending(true);
     saveDeceptionName(playerName);
     deceptionSocket.emit('create_room', { playerName: playerName.trim() });
   };
@@ -46,7 +57,7 @@ export default function DeceptionHome({ onBackToHub, errorMessage, setErrorMessa
       return;
     }
     setErrorMessage('');
-    setIsJoining(true);
+    setJoiningPending(true);
     saveDeceptionName(playerName);
     deceptionSocket.emit('join_room', {
       roomCode: roomCode.trim(),

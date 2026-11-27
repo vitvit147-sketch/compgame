@@ -5,11 +5,12 @@ import { getRandomDanetka } from '../../data/danetkiData';
 import DanetkiHome from './DanetkiHome';
 import DanetkiPlayScreen from './DanetkiPlayScreen';
 
-export default function DanetkiApp({ onBackToHub }) {
+export default function DanetkiApp({ onBackToHub, initialRoomCode = '' }) {
   const [roomData, setRoomData] = useState(null);
   const [errorMessage, setErrorMessage] = useState('');
   const [screen, setScreen] = useState('home'); // 'home' | 'local_play' | 'online_play'
   const [localDanetka, setLocalDanetka] = useState(null);
+  const [localCategory, setLocalCategory] = useState('all');
 
   // Хранилище отгаданных загадок (в localStorage)
   const [completedIds, setCompletedIds] = useState(() => {
@@ -77,6 +78,7 @@ export default function DanetkiApp({ onBackToHub }) {
 
   const handleStartLocalGame = (category = 'all', chosenDanetka = null) => {
     const item = chosenDanetka || getRandomDanetka(category, completedIds);
+    setLocalCategory(category);
     setLocalDanetka(item);
     setScreen('local_play');
   };
@@ -112,6 +114,8 @@ export default function DanetkiApp({ onBackToHub }) {
       <DanetkiPlayScreen
         isOnline={false}
         roomData={null}
+        initialDanetka={localDanetka}
+        initialCategory={localCategory}
         myPlayer={{ name: 'Ведущий', isHost: true }}
         isHost={true}
         onExit={handleExitLocal}
@@ -129,6 +133,7 @@ export default function DanetkiApp({ onBackToHub }) {
       errorMessage={errorMessage}
       setErrorMessage={setErrorMessage}
       completedIds={completedIds}
+      initialRoomCode={initialRoomCode}
     />
   );
 }

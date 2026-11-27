@@ -13,20 +13,39 @@ export default function StickersGameScreen({ roomData, onLeaveRoom }) {
   const [showHintsModal, setShowHintsModal] = useState(false);
   const [timeLeft, setTimeLeft] = useState(null);
 
-  if (!roomData) return null;
-
   const {
-    code,
-    isHost,
+    code = '',
+    isHost = false,
     players = [],
     stickers = {},
     assignments = {},
-    activeTurnPlayerId,
+    activeTurnPlayerId = '',
     guessedPlayerIds = [],
     settings = {},
-    turnStartTime,
-    myPlayerId
-  } = roomData;
+    turnStartTime = 0,
+    myPlayerId = ''
+  } = roomData || {};
+
+  // Таймер хода
+  useEffect(() => {
+    if (!roomData || !settings.timerSeconds || !turnStartTime) {
+      setTimeLeft(null);
+      return;
+    }
+
+    const updateTimer = () => {
+      const elapsed = Math.floor((Date.now() - turnStartTime) / 1000);
+      const remaining = Math.max(0, settings.timerSeconds - elapsed);
+      setTimeLeft(remaining);
+    };
+
+    updateTimer();
+    const interval = setInterval(updateTimer, 500);
+
+    return () => clearInterval(interval);
+  }, [roomData, settings.timerSeconds, turnStartTime]);
+
+  if (!roomData) return null;
 
   const mySticker = stickers[myPlayerId];
   const isMyTurn = activeTurnPlayerId === myPlayerId;
@@ -34,22 +53,6 @@ export default function StickersGameScreen({ roomData, onLeaveRoom }) {
 
   const activePlayer = players.find(p => p.id === activeTurnPlayerId) || players[0];
   const myAuthor = players.find(p => p.id === mySticker?.authorId);
-
-  // Таймер хода
-  useEffect(() => {
-    if (!settings.timerSeconds || !turnStartTime) {
-      setTimeLeft(null);
-      return;
-    }
-
-    const interval = setInterval(() => {
-      const elapsed = Math.floor((Date.now() - turnStartTime) / 1000);
-      const remaining = Math.max(0, settings.timerSeconds - elapsed);
-      setTimeLeft(remaining);
-    }, 500);
-
-    return () => clearInterval(interval);
-  }, [settings.timerSeconds, turnStartTime]);
 
   const handleNextTurn = () => {
     sounds.playTap();

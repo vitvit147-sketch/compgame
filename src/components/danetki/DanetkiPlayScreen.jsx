@@ -27,6 +27,8 @@ import {
 export default function DanetkiPlayScreen({
   isOnline = false,
   roomData = null,
+  initialDanetka = null,
+  initialCategory = 'all',
   myPlayer = null,
   isHost = true,
   onExit,
@@ -42,7 +44,7 @@ export default function DanetkiPlayScreen({
   const [showExitModal, setShowExitModal] = useState(false);
 
   // Для локального режима храним текущую данетку в локальном стейте
-  const [localDanetka, setLocalDanetka] = useState(() => getRandomDanetka('all', completedIds));
+  const [localDanetka, setLocalDanetka] = useState(() => initialDanetka || getRandomDanetka(initialCategory, completedIds));
 
   // Текущая загадка: из комнаты (в онлайне) или локальная
   const danetka = isOnline ? (roomData?.game?.currentDanetka || localDanetka) : localDanetka;
@@ -113,7 +115,7 @@ export default function DanetkiPlayScreen({
     if (isOnline) {
       danetkiSocket.emit('next_danetka');
     } else {
-      const next = getRandomDanetka('all', completedIds);
+      const next = getRandomDanetka(initialCategory, [...completedIds, localDanetka?.id].filter(Boolean));
       setLocalDanetka(next);
       setLocalQuestionCount(0);
       setLocalLog([]);

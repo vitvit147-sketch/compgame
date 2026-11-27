@@ -1,5 +1,5 @@
 // src/components/trapwords/HomeScreen.jsx - Просторный мобильный экран для «Слова-Мины»
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { socket, playerId, getSavedPlayerName, savePlayerName } from '../../utils/socket';
 import { sounds } from '../../utils/soundEffects';
 import GameHeader from '../common/GameHeader';
@@ -19,36 +19,30 @@ import {
 
 const TRAPWORDS_AVATARS = ['💣', '🕵️', '🤠', '🤖', '🧙', '🦊', '👑', '🕶️'];
 
-export default function HomeScreen({ onSelectMafiaMode, errorMessage, setErrorMessage }) {
+export default function HomeScreen({ onSelectMafiaMode, errorMessage, setErrorMessage, initialRoomCode = '' }) {
   const [playerName, setPlayerName] = useState(getSavedPlayerName() || '');
   const [selectedAvatar, setSelectedAvatar] = useState('💣');
-  const [roomCode, setRoomCode] = useState('');
-  const [isCreating, setIsCreating] = useState(false);
-  const [isJoining, setIsJoining] = useState(false);
+  const [roomCode, setRoomCode] = useState(() => {
+    if (initialRoomCode) return initialRoomCode;
+    try {
+      const params = new URLSearchParams(window.location.search);
+      return (params.get('room') || params.get('trapwords_room') || '').replace(/\D/g, '').slice(0, 5);
+    } catch {
+      return '';
+    }
+  });
+  const [creatingPending, setCreatingPending] = useState(false);
+  const [joiningPending, setJoiningPending] = useState(false);
+
+  const isCreating = creatingPending && !errorMessage;
+  const isJoining = joiningPending && !errorMessage;
 
   // Настройка очков для победы (превью для хоста)
   const [targetScorePreset, setTargetScorePreset] = useState(5);
 
-  // Автозаполнение номера комнаты из URL (например ?room=4912)
-  useEffect(() => {
-    const params = new URLSearchParams(window.location.search);
-    const roomParam = params.get('room');
-    if (roomParam) {
-      setRoomCode(roomParam.trim());
-      setIsJoining(true);
-    }
-  }, []);
-
-  // Сброс загрузки при ошибке
-  useEffect(() => {
-    if (errorMessage) {
-      setIsCreating(false);
-      setIsJoining(false);
-    }
-  }, [errorMessage]);
-
   const handleCreateRoom = () => {
-    setIsCreating(true);
+    setErrorMessage('');
+    setCreatingPending(true);
     const baseName = playerName.trim() || `Игрок ${Math.floor(Math.random() * 900) + 100}`;
     const fullName = `${selectedAvatar} ${baseName.replace(/^[\p{Emoji}\s]+/u, '')}`.trim();
     savePlayerName(fullName);
@@ -66,7 +60,8 @@ export default function HomeScreen({ onSelectMafiaMode, errorMessage, setErrorMe
       setErrorMessage('Введите номер стола (например 4819)');
       return;
     }
-    setIsJoining(true);
+    setErrorMessage('');
+    setJoiningPending(true);
     const baseName = playerName.trim() || `Игрок ${Math.floor(Math.random() * 900) + 100}`;
     const fullName = `${selectedAvatar} ${baseName.replace(/^[\p{Emoji}\s]+/u, '')}`.trim();
     savePlayerName(fullName);
